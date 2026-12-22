@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b52">
+<title>ANANTA NICU Voice Desk</title>
+<style>
+:root{--ink:#172b3a;--muted:#627586;--line:#d9e2e8;--bg:#f3f7f9;--blue:#155b78;--blue2:#e8f3f7;--green:#16734b;--red:#a23b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:#123b52;color:white;padding:18px 16px 16px}header h1{font-size:21px;margin:0 0 3px}header p{margin:0;color:#d2e2eb;font-size:13px}
+main{max-width:920px;margin:18px auto;padding:0 12px 36px}
+.notice{background:#fff8e8;border:1px solid #ead8a6;color:#624d17;border-radius:12px;padding:11px 13px;font-size:13px;margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+.tab{border:1px solid var(--line);border-radius:10px;background:white;padding:12px 7px;font-weight:650;color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 3px 14px #16394a0a}
+h2{font-size:18px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
+input,select,textarea{width:100%;border:1px solid #cbd7df;border-radius:9px;padding:11px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:125px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{border:0;border-radius:9px;padding:11px 14px;font:650 14px system-ui;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:var(--blue2);color:var(--blue);border:1px solid #c9e0e9}
+button.stop{background:#f9e9e9;color:var(--red);border:1px solid #edcccc}
+.status{font-size:13px;color:var(--muted);min-height:20px;margin:4px 0}
+.result{background:#f8fafb;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:90px;white-space:pre-wrap}
+.small{font-size:12px;color:var(--muted)}.section{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vitals label{margin-top:4px}.vitals input{padding:9px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.vitals{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{font-size:12px;padding:10px 4px}}
+</style>
+</head>
+<body>
+<header><h1>ANANTA NICU Voice Desk</h1><p>Clinical dictation support · NICU &amp; PICU · Junagadh</p></header>
+<main>
+<div class="notice"><b>Clinical safety:</b> This page is a dictation aid, not an EMR. Review every transcription and value before copying it into the patient record. Browser speech recognition may send audio to the browser provider for processing. Do not dictate identifiable patient details unless your institution has approved this workflow.</div>
+<div class="tabs" role="tablist" aria-label="Voice Desk modules">
+<button class="tab" role="tab" aria-selected="true" data-tab="vitals">Vitals</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="handover">Nursing Handover</button>
+<button class="tab" role="tab" aria-selected="false" data-tab="doctor">Doctor Dictation</button>
+</div>
+
+<section class="panel" id="vitals" role="tabpanel">
+<h2>Vitals</h2><p class="sub">Structured English vital observations. Enter values manually or dictate them.</p>
+<div class="row">
+<div><label for="vbed">Bed / location</label><input id="vbed" placeholder="e.g. NICU 3"></div>
+<div><label for="vstaff">Staff name / initials</label><input id="vstaff" placeholder="Staff identification"></div>
+</div>
+<div class="vitals">
+<div><label>HR (/min)</label><input id="hr" placeholder="140" inputmode="decimal"></div>
+<div><label>RR (/min)</label><input id="rr" placeholder="60" inputmode="decimal"></div>
+<div><label>BP (mmHg)</label><input id="bp" placeholder="70/40"></div>
+<div><label>SpO₂ (%)</label><input id="spo2" placeholder="96" inputmode="decimal"></div>
+<div><label>Temperature (°C)</label><input id="temp" placeholder="36.8" inputmode="decimal"></div>
+<div><label>RBS (mg%)</label><input id="rbs" placeholder="96" inputmode="decimal"></div>
+<div><label>Weight (kg)</label><input id="weight" placeholder="1.8" inputmode="decimal"></div>
+<div><label>FiO₂ (%)</label><input id="fio2" placeholder="21" inputmode="decimal"></div>
+<div><label>PIP</label><input id="pip" placeholder="18"></div>
+<div><label>PEEP</label><input id="peep" placeholder="5"></div>
+<div><label>MAP</label><input id="map" placeholder="8"></div>
+<div><label>Flow (L/min)</label><input id="flow" placeholder="6"></div>
+</div>
+<label for="support">Respiratory support</label><select id="support"><option value="">Select support</option><option>Room air</option><option>O2</option><option>CPAP</option><option>HFNC</option><option>VENT</option><option>HFOV</option><option>BiPAP</option></select>
+<label for="vnotes">Additional observations / dictated text</label><textarea id="vnotes" placeholder="Speak or type additional observations."></textarea>
+<div class="actions"><button onclick="startDictation('vnotes','en-IN')">🎙 Dictate English</button><button class="secondary" onclick="makeVitals()">Generate vitals text</button><button class="secondary" onclick="copyText('voutput')">Copy</button><button class="secondary" onclick="clearVitals()">Clear</button></div>
+<div class="status" id="vstatus" aria-live="polite"></div><div class="result" id="voutput">Generated vitals will appear here.</div>
+</section>
+
+<section class="panel" id="handover" role="tabpanel" hidden>
+<h2>Nursing Handover</h2><p class="sub">Gujarati shift handover. Preserve names, numbers, feeding volumes, timings and task ownership as dictated.</p>
+<div class="row"><div><label for="hshift">Shift</label><select id="hshift"><option>Morning</option><option>Evening</option><option>Night</option></select></div><div><label for="hstaff">Staff name / initials</label><input id="hstaff" placeholder="Staff identification"></div></div>
+<label for="hbed">Patient / bed (optional for general tasks)</label><input id="hbed" placeholder="e.g. NICU 2 or General NICU">
+<label for="hraw">Gujarati handover dictation</label><textarea id="hraw" placeholder="ગુજરાતીમાં હેન્ડઓવર બોલો અથવા લખો..."></textarea>
+<div class="actions"><button onclick="startDictation('hraw','gu-IN')">🎙 ગુજરાતી બોલો</button><button class="secondary" onclick="prepareHandover()">Prepare handover</button><button class="secondary" onclick="copyText('hout')">Copy</button><button class="secondary" onclick="clearField('hraw','hout')">Clear</button></div>
+<div class="status" id="hstatus" aria-live="polite"></div><div class="result" id="hout">Cleaned handover text will appear here. Review names, times and quantities.</div>
+<p class="small">This first version preserves the Gujarati transcript and adds a handover header. It does not claim to understand or automatically verify clinical instructions.</p>
+</section>
+
+<section class="panel" id="doctor" role="tabpanel" hidden>
+<h2>Doctor Dictation</h2><p class="sub">Admission, daily progress, rounds and event notes. Gujarati, English or mixed dictation; output should be checked by the doctor.</p>
+<div class="row"><div><label for="dtype">Note type</label><select id="dtype"><option>Admission</option><option>Daily progress</option><option>Evening round</option><option>Night round</option><option>Event note</option></select></div><div><label for="dbed">Bed</label><input id="dbed" placeholder="e.g. NICU 3"></div></div>
+<label for="draw">Doctor dictation</label><textarea id="draw" placeholder="Dictate the clinical event or progress note..."></textarea>
+<div class="actions"><button onclick="startDictation('draw','en-IN')">🎙 Dictate English</button><button class="secondary" onclick="startDictation('draw','gu-IN')">🎙 Dictate Gujarati</button><button class="secondary" onclick="prepareDoctor()">Prepare note</button><button class="secondary" onclick="copyText('dout')">Copy</button><button class="secondary" onclick="clearField('draw','dout')">Clear</button></div>
+<div class="status" id="dstatus" aria-live="polite"></div><div class="result" id="dout">Cleaned clinical note will appear here.</div>
+<p class="small">The tool does not automatically create missing findings, doses, investigations or treatment. Mixed-language transcription and medical spelling require clinician review.</p>
+</section>
+<footer>ANANTA NICU Voice Desk · Review before clinical use</footer>
+</main>
+<script>
+let recognition=null, activeTarget=null;
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+ document.querySelectorAll('[role=tabpanel]').forEach(p=>p.hidden=p.id!==b.dataset.tab);
+}));
+function startDictation(target,lang){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const statusId=target==='vnotes'?'vstatus':target==='hraw'?'hstatus':'dstatus';
+ const status=document.getElementById(statusId);
+ if(!SR){status.textContent='Speech recognition is not supported in this browser. Try current Chrome over HTTPS, or type the dictation.';return;}
+ if(recognition){try{recognition.stop()}catch(e){}}
+ recognition=new SR(); recognition.lang=lang; recognition.continuous=true; recognition.interimResults=true;
+ activeTarget=target; const field=document.getElementById(target); const start=field.value?field.value.trim()+' ':'';
+ recognition.onresult=e=>{let finalText='', interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t+' ';else interim+=t;}field.value=start+finalText+interim;};
+ recognition.onerror=e=>status.textContent='Speech recognition: '+e.error+'. You can continue by typing.';
+ recognition.onend=()=>status.textContent='Microphone stopped. Review the transcript.';
+ status.textContent='Listening… Speak clearly. Tap Stop when finished.';
+ recognition.start();
+ const stop=document.createElement('button');stop.className='stop';stop.textContent='■ Stop microphone';stop.onclick=()=>{if(recognition)recognition.stop();stop.remove();};
+ status.after(stop);
+}
+function makeVitals(){
+ const ids=['hr','rr','bp','spo2','temp','rbs','weight','fio2','pip','peep','map','flow'];
+ const labels={hr:'HR',rr:'RR',bp:'BP',spo2:'SpO₂',temp:'Temperature',rbs:'RBS',weight:'Weight',fio2:'FiO₂',pip:'PIP',peep:'PEEP',map:'MAP',flow:'Flow'};
+ let a=[];ids.forEach(id=>{let v=document.getElementById(id).value.trim();if(v)a.push(labels[id]+' '+v+({'hr':'/min','rr':'/min','spo2':'%','temp':' °C','rbs':' mg%','weight':' kg','fio2':'%','flow':' L/min'}[id]||''));});
+ let s=document.getElementById('support').value;if(s)a.unshift(s);
+ let bed=document.getElementById('vbed').value.trim();if(bed)a.unshift(bed);
+ let staff=document.getElementById('vstaff').value.trim();if(staff)a.push('Entered by '+staff);
+ let n=document.getElementById('vnotes').value.trim();if(n)a.push(n);
+ document.getElementById('voutput').textContent=a.length?a.join(', '):'No values entered.';
+}
+function prepareHandover(){
+ const raw=document.getElementById('hraw').value.trim();if(!raw){document.getElementById('hout').textContent='No dictation entered.';return;}
+ const shift=document.getElementById('hshift').value, staff=document.getElementById('hstaff').value.trim(), bed=document.getElementById('hbed').value.trim();
+ document.getElementById('hout').textContent='Shift: '+shift+(staff?' | Staff: '+staff:'')+(bed?' | Patient/Bed: '+bed:'')+'\n\n'+raw+'\n\nReview: Confirm every patient name, task, time, frequency and quantity before handover.';
+}
+function prepareDoctor(){
+ const raw=document.getElementById('draw').value.trim();if(!raw){document.getElementById('dout').textContent='No dictation entered.';return;}
+ const type=document.getElementById('dtype').value,bed=document.getElementById('dbed').value.trim();
+ document.getElementById('dout').textContent=(bed?bed+' — ':'')+type+':\n'+raw+'\n\nDoctor review required: verify clinical wording, numbers, drug doses, routes, frequencies and sequence before signing.';
+}
+function copyText(id){const t=document.getElementById(id).textContent;navigator.clipboard?.writeText(t).then(()=>{const s=id==='voutput'?'vstatus':id==='hout'?'hstatus':'dstatus';document.getElementById(s).textContent='Copied.'}).catch(()=>alert('Select and copy the text manually.'));}
+function clearField(a,b){document.getElementById(a).value='';document.getElementById(b).textContent='';}
+function clearVitals(){['vbed','vstaff','hr','rr','bp','spo2','temp','rbs','weight','fio2','pip','peep','map','flow','vnotes'].forEach(id=>document.getElementById(id).value='');document.getElementById('support').value='';document.getElementById('voutput').textContent='Generated vitals will appear here.';}
+</script>
+</body></html>
